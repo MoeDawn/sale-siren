@@ -24,10 +24,10 @@ class TestSelectNewDeals(unittest.TestCase):
         deals = [make_deal(570, "Dota 2", 2999, 14999, 80)]
         self.assertEqual(len(main.select_new_deals(deals, {})), 1)
 
-    def test_same_price_pushed_again(self):
+    def test_same_price_skipped(self):
         deals = [make_deal(570, "Dota 2", 2999, 14999, 80)]
         pushed = {"570": {"price": 2999, "discount": 80, "when": "2026-11-03"}}
-        self.assertEqual(len(main.select_new_deals(deals, pushed)), 1)
+        self.assertEqual(main.select_new_deals(deals, pushed), [])
 
     def test_lower_price_pushed(self):
         deals = [make_deal(570, "Dota 2", 1999, 14999, 87)]

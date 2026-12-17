@@ -47,7 +47,7 @@ def load_pushed(path=STATE_PATH):
 
 
 def select_new_deals(current, pushed):
-    """选出值得推送的条目：首次出现，或价格 <= 上次已推价（创新低/持平）。
+    """选出值得推送的条目：首次出现，或价格 < 上次已推价（创新低）。
 
     返回按 discount 降序、final_price 升序排好的列表。
     """
@@ -55,7 +55,7 @@ def select_new_deals(current, pushed):
     for deal in current:
         prev = pushed.get(deal["id"])
         prev_price = prev.get("price") if isinstance(prev, dict) else None
-        if not isinstance(prev_price, int) or prev_price >= deal["final_price"]:
+        if not isinstance(prev_price, int) or prev_price > deal["final_price"]:
             worth.append(deal)
     worth.sort(key=lambda d: (-d["discount_percent"], d["final_price"]))
     return worth
